@@ -75,7 +75,15 @@ class C64Screen(Screen):
         except Exception as e:     # make failures visible on the serial console
             import sys
             sys.print_exception(e)
+            self.running = False
             c64emu.deinit()
+        # Screen.back() cancels this screen's tasks, and a task can't cancel
+        # itself, so leave from a separate one.
+        asyncio.create_task(self._leave())
+
+    async def _leave(self):
+        await asyncio.sleep_ms(0)          # let run() finish first
+        if Screen.current_screen is self:  # not already left some other way
             Screen.back()
 
     async def _run(self):
@@ -145,7 +153,6 @@ class C64Screen(Screen):
         # wait for Select release so it doesn't trigger anything on the menu
         while b.btn_select.value() != sel_idle:
             await asyncio.sleep_ms(20)
-        Screen.back()
 
 
 def badge_game_config():
