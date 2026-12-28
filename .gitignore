@@ -1,0 +1,22 @@
+# scratch output
+/build/
+__pycache__/
+
+# never publish: third-party programs, flash dumps (may hold credentials),
+# firmware checkout, private notes
+/backup/
+/badge-firmware/
+/patches/
+/private/
+CLAUDE.local.md
+c64_prg.py
+*.[pP][rR][gG]
+*.[tT]64
+*.[dD]64
+*.[tT][aA][pP]
+*.[cC][rR][tT]
+*.[bB][iI][nN]
+*.[rR][oO][mM]
+*.log
+*.ppm
+*.png
